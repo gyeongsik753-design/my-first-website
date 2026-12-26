@@ -39,6 +39,12 @@ const SKILLS = [
     ),
   },
   {
+    name: 'Mangoboard',
+    badge: () => (
+      <LetterBadge text="M" background="linear-gradient(135deg, #7A2E00 0%, #FFB300 100%)" />
+    ),
+  },
+  {
     name: 'Claude',
     badge: () => (
       <div className="skills__badge">
