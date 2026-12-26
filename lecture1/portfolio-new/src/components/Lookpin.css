@@ -1,0 +1,282 @@
+/* Projects 카드 */
+.projects__card--lookpin {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #111;
+  color: #fff;
+  font: inherit;
+}
+
+.projects__card--lookpin .projects__slideshow {
+  display: block;
+}
+
+.projects__card--lookpin .projects__slide {
+  object-fit: cover;
+}
+
+.projects__label {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 72px 20px 22px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.82));
+  text-align: left;
+}
+
+.projects__label strong {
+  display: block;
+  font-family: var(--heading-font);
+  font-weight: 400;
+  font-size: 24px;
+}
+
+.projects__label span {
+  font-size: 15px;
+}
+
+/* 상세 화면: 커스텀 커서(z-index 9998)보다 아래에 있어야 커서가 보인다 */
+.lookpin {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: #0a0c12;
+  color: #fff;
+  word-break: keep-all;
+  animation: lookpin-in 0.3s ease;
+}
+
+@keyframes lookpin-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.lookpin__scroll,
+.lookpin__viewer {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.lookpin__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 100px 24px 120px;
+}
+
+.lookpin__close {
+  position: fixed;
+  top: 24px;
+  right: 32px;
+  z-index: 1;
+  padding: 11px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  background: #0a0c12;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+}
+
+.lookpin__close:hover,
+.lookpin__more:hover {
+  border-color: #8fe9ff;
+  color: #8fe9ff;
+}
+
+.lookpin :focus-visible,
+.projects__card--lookpin:focus-visible {
+  outline: 2px solid #8fe9ff;
+  outline-offset: 3px;
+}
+
+.lookpin__intro {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.lookpin__title {
+  margin: 0 0 24px;
+  font-family: var(--heading-font);
+  font-weight: 800;
+  font-size: clamp(34px, 5vw, 60px);
+  line-height: 1.15;
+}
+
+.lookpin__lead {
+  max-width: 34em;
+  margin: 0 0 36px;
+  color: var(--gray-text);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.lookpin__info {
+  margin: 0;
+}
+
+.lookpin__info > div {
+  display: flex;
+  gap: 24px;
+  padding: 13px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.lookpin__info dt {
+  flex: 0 0 90px;
+  color: #a3a8b3;
+}
+
+.lookpin__info dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.lookpin__banner {
+  margin: 0;
+}
+
+.lookpin__banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.lookpin__banner figcaption,
+.lookpin__hint {
+  color: #a3a8b3;
+  font-size: 15px;
+}
+
+.lookpin__banner figcaption {
+  margin-top: 12px;
+}
+
+.lookpin__heading {
+  margin: 110px 0 28px;
+  font-size: 30px;
+}
+
+.lookpin__hint {
+  margin: -18px 0 28px;
+}
+
+.lookpin__phones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 340px));
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.lookpin__phone {
+  height: 640px;
+  overflow-y: auto;
+  border: 9px solid #23262f;
+  border-radius: 36px;
+  background: #fff;
+  scrollbar-width: none;
+}
+
+.lookpin__phone::-webkit-scrollbar {
+  display: none;
+}
+
+.lookpin__slice {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lookpin__name {
+  margin: 20px 0 12px;
+  font-size: 17px;
+}
+
+.lookpin__more {
+  padding: 9px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+}
+
+.lookpin__grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 32px 20px;
+}
+
+.lookpin__thumb {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.lookpin__thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 12px;
+  border-radius: 4px;
+  transition: opacity 0.2s ease;
+}
+
+.lookpin__thumb:hover img {
+  opacity: 0.75;
+}
+
+.lookpin__viewer {
+  z-index: 2;
+  padding: 88px 16px 60px;
+  background: rgba(3, 4, 6, 0.94);
+}
+
+.lookpin__viewer-page {
+  max-width: 720px;
+  margin: 0 auto;
+  background: #fff;
+}
+
+@media (max-width: 860px) {
+  .lookpin__intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .lookpin__phones {
+    grid-template-columns: minmax(0, 340px);
+    justify-content: center;
+    gap: 56px;
+  }
+
+  .lookpin__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .lookpin__close {
+    top: 16px;
+    right: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lookpin {
+    animation: none;
+  }
+}

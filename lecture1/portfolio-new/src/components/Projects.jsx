@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import LookpinDetail from './LookpinDetail';
+import { LOOKPIN_COVERS } from '../data/lookpin';
 import projectWitf0 from '../assets/project-witf-0.png';
 import projectWitf1 from '../assets/project-witf-1.png';
 import projectWitf2 from '../assets/project-witf-2.png';
@@ -11,6 +13,9 @@ const CARD_TILT_MAX_DEG = 10;
 const Projects = () => {
   const [activeSlide, setActiveSlide] = useState(0);
   const [witfHovered, setWitfHovered] = useState(false);
+  const [lookpinSlide, setLookpinSlide] = useState(0);
+  const [lookpinOpen, setLookpinOpen] = useState(false);
+  const closeLookpin = useCallback(() => setLookpinOpen(false), []);
 
   useEffect(() => {
     if (witfHovered) return undefined;
@@ -19,6 +24,14 @@ const Projects = () => {
     }, SLIDE_INTERVAL);
     return () => window.clearInterval(timer);
   }, [witfHovered]);
+
+  useEffect(() => {
+    if (lookpinOpen) return undefined;
+    const timer = window.setInterval(() => {
+      setLookpinSlide((prev) => (prev + 1) % LOOKPIN_COVERS.length);
+    }, SLIDE_INTERVAL);
+    return () => window.clearInterval(timer);
+  }, [lookpinOpen]);
 
   const handleCardMove = (e) => {
     const el = e.currentTarget;
@@ -69,13 +82,29 @@ const Projects = () => {
           </div>
         </a>
 
-        <div
-          className="projects__card placeholder"
+        <button
+          type="button"
+          className="projects__card projects__card--lookpin"
+          aria-haspopup="dialog"
+          onClick={() => setLookpinOpen(true)}
           onMouseMove={handleCardMove}
           onMouseLeave={handleCardLeave}
         >
-          <span className="placeholder__hint">프로젝트 2</span>
-        </div>
+          <span className="projects__slideshow">
+            {LOOKPIN_COVERS.map((src, i) => (
+              <img
+                key={src}
+                src={src}
+                alt=""
+                className={`projects__slide${i === lookpinSlide ? ' projects__slide--active' : ''}`}
+              />
+            ))}
+          </span>
+          <span className="projects__label">
+            <strong>LOOKPIN</strong>
+            <span>셀러 상세페이지 13종</span>
+          </span>
+        </button>
 
         <div
           className="projects__card placeholder"
@@ -85,6 +114,7 @@ const Projects = () => {
           <span className="placeholder__hint">프로젝트 3</span>
         </div>
       </div>
+      {lookpinOpen && <LookpinDetail onClose={closeLookpin} />}
     </section>
   );
 };
