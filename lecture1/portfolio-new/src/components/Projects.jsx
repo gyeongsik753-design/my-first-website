@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import WitfDetail from './WitfDetail';
 import LookpinDetail from './LookpinDetail';
 import DiggingDetail from './DiggingDetail';
 import { LOOKPIN_COVERS } from '../data/lookpin';
@@ -93,30 +94,30 @@ const Projects = () => {
     <section id="projects" className="projects">
       <h2 className="projects__title">PROJECTS</h2>
       <div className="projects__grid">
-        <a
-          href="https://gyeongsik753-design.github.io/my-first-website/"
-          target="_blank"
-          rel="noopener noreferrer"
+        <button
+          type="button"
           className="projects__card projects__card--witf"
+          aria-haspopup="dialog"
+          onClick={() => setOpenDetail('witf')}
           onMouseEnter={handleWitfEnter}
           onMouseMove={handleCardMove}
           onMouseLeave={handleWitfLeave}
         >
-          <div className="projects__slideshow">
+          <span className="projects__slideshow">
             {WITF_SLIDES.map((src, i) => (
               <img
                 key={src}
                 src={src}
-                alt={`WITF 프로젝트 화면 ${i + 1}`}
+                alt=""
                 className={`projects__slide${i === activeSlide ? ' projects__slide--active' : ''}`}
               />
             ))}
-          </div>
+          </span>
           <span className="projects__label">
             <strong>WITF</strong>
             <span>패션 커뮤니티 앱</span>
           </span>
-        </a>
+        </button>
 
         <GalleryCard
           title="LOOKPIN"
@@ -138,6 +139,7 @@ const Projects = () => {
           onMouseLeave={handleCardLeave}
         />
       </div>
+      {openDetail === 'witf' && <WitfDetail onClose={closeDetail} />}
       {openDetail === 'lookpin' && <LookpinDetail onClose={closeDetail} />}
       {openDetail === 'digging' && <DiggingDetail onClose={closeDetail} />}
     </section>
