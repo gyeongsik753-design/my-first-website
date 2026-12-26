@@ -5,6 +5,7 @@ const APP_URL = 'https://gyeongsik753-design.github.io/my-first-website/';
 
 const INFO = [
   { label: '작업 기간', value: '2026년 7월 20일 – 8월 10일' },
+  { label: '담당 역할', value: '기획 · 디자인 · 개발' },
   { label: '사용 툴', value: 'React · MUI · Supabase · Claude' },
   { label: '주요 기능', value: '사진 게시물 · 브랜드 태그 · 좋아요와 댓글 · 1:1 메시지 · 프로필' },
 ];
