@@ -1,0 +1,84 @@
+.digging__hero {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.digging__hero img,
+.digging__pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.digging__brand {
+  display: block;
+  color: #a3a8b3;
+}
+
+.digging__viewer {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.digging__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.digging__bar .detail__button {
+  flex: none;
+}
+
+.digging__current {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.digging__current span {
+  display: block;
+  margin-top: 4px;
+  color: #a3a8b3;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.digging__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-content: center;
+  gap: 32px;
+}
+
+/* 스토리 한 장이 화면 높이 안에 들어오도록 폭을 제한한다 */
+@media (min-width: 861px) {
+  .digging__pair {
+    grid-template-columns: repeat(2, minmax(0, max(280px, calc((100vh - 270px) * 0.5625))));
+  }
+}
+
+.digging__pair figure {
+  margin: 0;
+}
+
+.digging__pair figcaption {
+  margin-bottom: 10px;
+  color: #a3a8b3;
+  font-size: 15px;
+}
+
+@media (max-width: 640px) {
+  .digging__pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .digging__current {
+    font-size: 16px;
+  }
+}
