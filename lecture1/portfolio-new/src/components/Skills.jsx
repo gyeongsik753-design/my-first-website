@@ -45,6 +45,12 @@ const SKILLS = [
     ),
   },
   {
+    name: 'EPIK',
+    badge: () => (
+      <LetterBadge text="Ep" background="linear-gradient(135deg, #2A0A4A 0%, #A855F7 100%)" />
+    ),
+  },
+  {
     name: 'Claude',
     badge: () => (
       <div className="skills__badge">
