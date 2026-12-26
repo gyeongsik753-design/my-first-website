@@ -1142,6 +1142,7 @@
 }
 
 .projects__card--witf {
+  position: relative;
   background: #fff;
   cursor: pointer;
   display: flex;

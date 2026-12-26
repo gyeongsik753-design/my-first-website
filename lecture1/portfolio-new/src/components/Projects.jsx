@@ -112,6 +112,10 @@ const Projects = () => {
               />
             ))}
           </div>
+          <span className="projects__label">
+            <strong>WITF</strong>
+            <span>패션 커뮤니티 앱</span>
+          </span>
         </a>
 
         <GalleryCard
