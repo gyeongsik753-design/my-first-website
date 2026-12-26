@@ -15,7 +15,7 @@ const CERTIFICATION = [
   { year: '2017', desc: '컴퓨터응용선반기능사' },
   { year: '2017', desc: '조리산업기사(한식)' },
   { year: '2025', desc: '사회복지사 2급' },
-  { year: '2025', desc: 'acp' },
+  { year: '2025', desc: 'Adobe ACP (Photoshop)' },
 ];
 
 import { useEffect, useMemo, useRef, useState } from 'react';
