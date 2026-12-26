@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import profilePhoto from '../assets/profile.jpg';
 
 const TITLE_TEXT = 'Contact';
 const NAME_TEXT = 'GyeongSik Shin';
@@ -61,19 +60,6 @@ const Footer = () => {
 
   return (
     <footer id="contact" className="footer">
-      <div className="footer__orbits" aria-hidden="true">
-        <div className="footer__ring footer__ring--a">
-          <div className="footer__ring-frame">
-            <img src={profilePhoto} alt="" />
-          </div>
-        </div>
-        <div className="footer__ring footer__ring--b">
-          <div className="footer__ring-frame">
-            <img src={profilePhoto} alt="" />
-          </div>
-        </div>
-      </div>
-
       <div className="footer__content">
         <h2
           ref={titleRef}
