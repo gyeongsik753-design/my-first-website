@@ -108,7 +108,7 @@ const DiggingDetail = ({ onClose }) => {
             height="627"
             alt="무신사 무진장 26 Winter Black Friday 배너"
           />
-          <figcaption>무신사 무진장 26 Winter Black Friday</figcaption>
+          <figcaption>무신사 무진장 공식 행사 배너</figcaption>
         </figure>
       </header>
 
