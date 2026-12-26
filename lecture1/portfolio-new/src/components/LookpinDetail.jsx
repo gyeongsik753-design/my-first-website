@@ -7,7 +7,7 @@ const FEATURED = LOOKPIN_PAGES.filter((page) => page.featured);
 const OTHERS = LOOKPIN_PAGES.filter((page) => !page.featured);
 
 const INFO = [
-  { label: '작업 기간', value: '11월 – 3월 (5개월)' },
+  { label: '작업 기간', value: '2025년 11월 – 2026년 3월 (5개월)' },
   { label: '담당 역할', value: '기획 · 디자인 · 촬영 · 모델' },
   { label: '사용 툴', value: '망고보드' },
   { label: '작업물', value: `의류 상세페이지 ${LOOKPIN_PAGES.length}종` },
