@@ -30,6 +30,13 @@ const LongPage = ({ page }) => {
   ));
 };
 
+/* 마우스가 벗어나면 맨 위로 되돌린다. 터치는 손을 뗄 때마다 발생하므로 제외 */
+const handlePhoneLeave = (e) => {
+  if (e.pointerType !== 'mouse') return;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  e.currentTarget.scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' });
+};
+
 const LookpinDetail = ({ onClose }) => {
   const [viewing, setViewing] = useState(null);
   const closeRef = useRef(null);
@@ -122,6 +129,7 @@ const LookpinDetail = ({ onClose }) => {
                     tabIndex={0}
                     role="region"
                     aria-label={`${page.ko} 상세페이지 미리보기`}
+                    onPointerLeave={handlePhoneLeave}
                   >
                     <LongPage page={page} />
                   </div>
