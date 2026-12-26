@@ -101,11 +101,15 @@ const DiggingDetail = ({ onClose }) => {
             ))}
           </dl>
         </div>
-        <div className="digging__hero" aria-hidden="true">
-          {DIGGING_STORIES.slice(0, 3).map((item) => (
-            <img key={item.id} src={`/digging/${item.id}-story.webp`} width="900" height="1600" alt="" />
-          ))}
-        </div>
+        <figure className="digging__banner">
+          <img
+            src="/digging/banner.webp"
+            width="1112"
+            height="627"
+            alt="무신사 무진장 26 Winter Black Friday 배너"
+          />
+          <figcaption>무신사 무진장 26 Winter Black Friday</figcaption>
+        </figure>
       </header>
 
       <section>
