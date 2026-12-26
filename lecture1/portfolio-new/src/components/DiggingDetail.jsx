@@ -7,6 +7,7 @@ const TOTAL = DIGGING_STORIES.length;
 
 const INFO = [
   { label: '활동', value: '무신사 무진장 디깅크루' },
+  { label: '활동 기간', value: '2026년 11월 22일 – 12월 2일 (11일)' },
   { label: '채널', value: '인스타그램 스토리' },
   { label: '작업물', value: `스토리 콘텐츠 ${TOTAL}종` },
 ];
