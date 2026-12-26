@@ -7,6 +7,7 @@ const EDUCATION = [
 const WORK = [
   { year: '2024', desc: '하이즈항공(항공기 조립)' },
   { year: '2025', desc: '룩핀 셀러(피팅모델 및 상세페이지 제작)' },
+  { year: '2026', desc: '무신사 디깅크루(스토리 콘텐츠 제작)' },
 ];
 
 const CERTIFICATION = [
