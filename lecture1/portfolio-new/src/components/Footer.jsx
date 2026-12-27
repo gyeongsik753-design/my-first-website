@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { SiInstagram } from 'react-icons/si';
 
 const TITLE_TEXT = 'Contact';
 const NAME_TEXT = 'GyeongSik Shin';
 const EMAIL_TEXT = 'gyeongsik5694@naver.com';
 const PHONE_TEXT = '010-9822-5694';
+const INSTAGRAM_ID = 's__ootd';
 
 const randomBetween = (min, max) => Math.random() * (max - min) + min;
 
@@ -108,6 +110,18 @@ const Footer = () => {
             </span>
           ))}
         </p>
+        <a
+          className={`footer__instagram${inView ? ' footer__instagram--in' : ''}`}
+          href={`https://www.instagram.com/${INSTAGRAM_ID}/`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`인스타그램 @${INSTAGRAM_ID} (새 탭에서 열기)`}
+        >
+          <span className="footer__instagram-icon">
+            <SiInstagram size={24} aria-hidden="true" />
+          </span>
+          @{INSTAGRAM_ID}
+        </a>
       </div>
 
       <button

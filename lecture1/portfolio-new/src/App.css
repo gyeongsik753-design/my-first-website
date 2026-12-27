@@ -1334,6 +1334,43 @@
   color: var(--gray-muted);
 }
 
+.footer__instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 8px 20px 8px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 18px;
+  font-size: 18px;
+  color: var(--white);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.6s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.footer__instagram--in {
+  opacity: 1;
+}
+
+.footer__instagram:hover,
+.footer__instagram:focus-visible {
+  opacity: 1;
+  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.footer__instagram-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: #fff;
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+
 .footer__top-btn {
   position: fixed;
   right: 32px;
