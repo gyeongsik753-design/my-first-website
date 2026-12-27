@@ -978,10 +978,9 @@
 }
 
 .skills__list {
-  display: flex;
-  justify-content: flex-start;
-  gap: 32px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 24px 12px;
 }
 
 .skills__item {
@@ -1039,8 +1038,18 @@
   color: #fff;
 }
 
+.skills__app {
+  width: 44px;
+  height: 44px;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+}
+
 .skills__name {
-  font-size: 16px;
+  font-size: 15px;
+  line-height: 1.35;
+  text-align: center;
   color: var(--gray-text);
 }
 
@@ -1231,7 +1240,7 @@
   }
 
   .skills__list {
-    gap: 20px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .projects {

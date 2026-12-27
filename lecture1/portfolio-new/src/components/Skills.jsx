@@ -41,13 +41,15 @@ const SKILLS = [
   {
     name: 'Mangoboard',
     badge: () => (
-      <LetterBadge text="M" background="linear-gradient(135deg, #7A2E00 0%, #FFB300 100%)" />
+      <div className="skills__badge">
+        <img src="/skills/mangoboard.webp" alt="" width="28" height="29" />
+      </div>
     ),
   },
   {
     name: 'EPIK',
     badge: () => (
-      <LetterBadge text="Ep" background="linear-gradient(135deg, #2A0A4A 0%, #A855F7 100%)" />
+      <img className="skills__app" src="/skills/epik.webp" alt="" width="44" height="44" />
     ),
   },
   {
