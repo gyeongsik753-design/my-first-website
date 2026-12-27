@@ -1,16 +1,13 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 
-const TITLE = 'DESIGNER'.split('');
-
 const PARAGRAPHS = [
-  '타이밍은 감각이고, 증명은 데이터로 합니다.',
-  '결정적 순간을 포착하는 셔터처럼, 시장의 흐름을 날카롭게 읽고 단단한 결과물을 빌드 업합니다.',
-  '사용자의 숨은 니즈를 파악해 일상에 스며드는 따뜻한 프로덕트를 만듭니다.',
-  '직관에 머물지 않는 가설 검증과 깊이 있는 회고를 통해 끊임없이 사용성을 개선하는 성장형 디자이너 신경식입니다.',
+  '패션을 좋아하는 마음에서 시작해, 이제는 다양한 스타일을 발견하고 상품이 가진 가치를 사람들에게 전달하는 일에 도전하고 있습니다.',
+  '평소 옷과 스타일링에 대한 관심을 바탕으로 패션 SNS를 운영하며 다양한 브랜드와 상품을 소개해 왔습니다. 에이블리와 룩핀 파트너스 활동을 통해 상품 홍보와 판매 과정에 참여하고, 상세페이지 제작과 모델 경험을 쌓으며 상품의 매력을 효과적으로 전달하는 방법을 배웠습니다. 또한 무신사 디깅크루 활동을 통해 변화하는 트렌드와 소비자의 관심을 살피며 패션을 바라보는 시야를 넓혔습니다.',
+  '이러한 경험을 바탕으로 단순히 유행을 따라가기보다 고객의 취향과 니즈를 이해하고, 상품만의 매력을 발견해 새로운 가치를 제안하는 사람이 되고 싶습니다. 끊임없이 배우고 도전하는 자세로 저만의 감각과 실행력을 키워가며, 함께 성장하는 패션 MD가 되겠습니다.',
 ];
 
 const About = () => {
-  const titleRef = useRef(null);
+  const textRef = useRef(null);
   const [inView, setInView] = useState(false);
 
   const paragraphs = useMemo(() => {
@@ -21,14 +18,14 @@ const About = () => {
   }, []);
 
   useEffect(() => {
-    const el = titleRef.current;
+    const el = textRef.current;
     if (!el) return undefined;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setInView(entry.intersectionRatio >= 0.4);
+        setInView(entry.intersectionRatio >= 0.3);
       },
-      { threshold: [0, 0.4] }
+      { threshold: [0, 0.3] }
     );
     observer.observe(el);
 
@@ -36,18 +33,8 @@ const About = () => {
   }, []);
 
   return (
-    <section id="about" className="about">
-      <h2
-        ref={titleRef}
-        className={`about__title${inView ? ' about__title--in' : ''}`}
-      >
-        {TITLE.map((letter, i) => (
-          <span key={i} className="about__letter" style={{ '--i': i }}>
-            {letter}
-          </span>
-        ))}
-      </h2>
-      <div className={`about__text${inView ? ' about__text--in' : ''}`}>
+    <section id="about" className="about" aria-label="About Me">
+      <div ref={textRef} className={`about__text${inView ? ' about__text--in' : ''}`}>
         {paragraphs.map((words, pi) => (
           <p key={pi}>
             {words.map(({ word, i }, wi) => (
